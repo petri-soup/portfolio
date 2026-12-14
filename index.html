@@ -42,7 +42,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .linkbtn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-/* ---------- Layout: two columns ---------- */
+
 .works { width: calc(100% - var(--right-w)); padding: var(--pad); }
 .about {
   position: fixed; top: 0; right: 0; bottom: 0; width: var(--right-w);
@@ -51,7 +51,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 }
 .about::-webkit-scrollbar { display: none; }
 
-/* ---------- Header row + filter ---------- */
+
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 0; padding: 0; list-style: none; }
 .filters button {
@@ -63,7 +63,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 .filters button[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
 .filters sup { font-size: .72em; margin-left: .15em; opacity: .7; }
 
-/* ---------- Project entries ---------- */
+
 .project {
   display: grid; grid-template-columns: 5fr 5fr 2fr; column-gap: 1rem;
   padding: .8em 0; border-top: 1px solid var(--faint);
@@ -82,7 +82,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 .tags small { display: block; font-size: 11px; margin-top: .6em; }
 .empty { padding: 3rem 0; color: var(--muted); }
 
-/* ---------- Expanded "read more" panel ---------- */
+
 .more {
   grid-column: 1 / -1;
   display: grid; grid-template-rows: 0fr;
@@ -110,7 +110,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 .gallery figcaption { font-size: 11px; color: var(--muted); margin-top: .45em; }
 .close-row { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 1.2rem 0 .4rem; }
 
-/* ---------- Lightbox ---------- */
+
 .lightbox {
   position: fixed; inset: 0; z-index: 50; background: var(--bg);
   display: grid; grid-template-rows: 1fr auto; padding: calc(3rem + env(safe-area-inset-top, 0px)) 3rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
@@ -124,13 +124,12 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 .lightbox .nav { display: flex; gap: 1.2rem; }
 .lightbox .x { position: absolute; top: calc(1rem + env(safe-area-inset-top, 0px)); right: 1rem; }
 
-/* ---------- About panel ---------- */
+
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 1rem 0 2rem; }
 .bio p { margin: 0 0 1.2em; }
 .portrait { width: 100%; aspect-ratio: 4/5; margin-top: 1rem; }
 .foot { margin-top: 2rem; font-size: 11px; }
 
-/* ---------- Mobile: stack ---------- */
 @media (max-width: 800px) {
   .about { position: static; width: 100%; border-left: 0; border-bottom: 1px solid var(--faint); padding-bottom: 1.5rem; }
   .about .long { display: none; }
@@ -147,7 +146,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 </head>
 <body>
 
-<!-- ============ RIGHT COLUMN: about ============ -->
+
 <aside class="about">
   <div class="row"><span class="name">Ellen Fritz</span></div>
   <hr>
@@ -167,7 +166,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
   <p class="foot muted">© <span id="year">2026</span> Ellen Fritz</p>
 </aside> 
 
-<!-- ============ LEFT COLUMN: works ============ -->
+
 <main class="works">
   <div class="row head">
     <span>SELECTED PROJECTS 𖡼.𖤣𖥧𖡼.𖤣𖥧</span>
@@ -184,20 +183,7 @@ hr { border: 0; height: 1px; background: var(--faint); margin: .8em 0; }
 </div>
 
 <script>
-/* =========================================================
-   EDIT YOUR PROJECTS HERE
 
-   title, role, desc   → shown in the list
-   category            → one or more keys from CATEGORIES
-   image               → cover image URL ("" = generated placeholder)
-   more.details        → small facts table (any labels you like)
-   more.text           → paragraphs shown when "Read more" is opened
-   more.images         → gallery: { src: "url", caption: "..." }
-                          (src "" = placeholder). Click any image to enlarge.
-
-   Published Claude artifacts block remote images, but image URLs
-   work normally once you host this file yourself.
-   ========================================================= */
 const CATEGORIES = {
   games:    { label: "Games",    icon: "ꕥ" },
    painting: { label: "Painting", icon: "಄" },
@@ -379,7 +365,7 @@ details: { Year: "2025–26", Role: "Research Assistant, AR Developer, 3D Modele
   
 ];
 
-/* ---------- helpers ---------- */
+
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -395,7 +381,7 @@ const media = (src, seed, alt = "") => src
   ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`
   : `<div class="art" role="img" aria-label="${esc(alt)}" style="background:${placeholderArt(seed)}"></div>`;
 
-/* ---------- render ---------- */
+
 const list = document.getElementById("list");
 const filtersEl = document.getElementById("filters");
 
@@ -441,11 +427,11 @@ list.innerHTML = PROJECTS.map((p, i) => {
   </article>`;
 }).join("") + `<p class="empty" id="empty" hidden>No projects in this category yet.</p>`;
 
-/* ---------- expand / collapse ---------- */
+
 function setOpen(article, open, scroll) {
   const more = article.querySelector(".more"); if (!more) return;
   if (!open && scroll) {
-    // if the project's title is scrolled out of view, jump back to it first
+    
     const top = article.getBoundingClientRect().top + window.scrollY - 8;
     if (top < window.scrollY) window.scrollTo({ top, behavior: "instant" });
   }
@@ -466,7 +452,7 @@ function setOpen(article, open, scroll) {
   history.replaceState(null, "", open ? "#" + article.id : location.pathname + (currentFilter !== "all" ? "#" + currentFilter : ""));
 });
 
-/* ---------- filters ---------- */
+
 const count = key => key === "all" ? PROJECTS.length : PROJECTS.filter(p => p.category.includes(key)).length;
 const keys = ["all", ...Object.keys(CATEGORIES)];
 let currentFilter = "all";
@@ -497,7 +483,7 @@ filtersEl.addEventListener("click", e => {
   applyFilter(b.dataset.filter);
 });
 
-/* ---------- lightbox ---------- */
+
 const lb = document.getElementById("lightbox"), lbStage = document.getElementById("lbStage");
 let lbP = 0, lbI = 0, lastFocus = null;
 function drawLightbox() {
@@ -520,13 +506,13 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") step(-1);
 });
 
-/* ---------- deep links: #painting filters, #project-name opens a project ---------- */
+
 const hash = decodeURIComponent(location.hash.slice(1));
 const target = hash && document.getElementById(hash);
 if (target && target.classList.contains("project")) { applyFilter("all"); setOpen(target, true, true); }
 else applyFilter(hash || "all");
 
-/* ---------- clock, year, portrait ---------- */
+
 const clock = document.getElementById("clock");
 const tick = () => clock.textContent = new Date().toLocaleTimeString("en-GB", { hour12: false });
 tick(); setInterval(tick, 1000);
